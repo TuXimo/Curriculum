@@ -15,15 +15,15 @@ const { lang: l } = Astro.props;
   <div class="panel grid md:grid-cols-2 min-h-100 overflow-hidden">
     <div class="skill-field">
       <p class="skill-field-hint">{t.ss_select[l]}</p>
-      {skills.map(({ technology: k }, i) => (
+      {skills.map(({ technology: k, label }, i) => (
         <a href={"#skill-" + i} class="skill">
           <img
-            class="size-16 lg:size-20"
+            class="size-16 lg:size-20 object-contain"
             src={tech[k].icon}
-            alt={tech[k].name}
+            alt={label?.[l] ?? tech[k].name}
           />
           <span class="skill-name" aria-hidden="true">
-            {tech[k].name}
+            {label?.[l] ?? tech[k].name}
           </span>
         </a>
       ))}
@@ -42,7 +42,7 @@ const { lang: l } = Astro.props;
       </button>
       {skills.map((s, i) => (
         <article id={"skill-" + i} tabindex="-1">
-          <h3>{tech[s.technology].name}</h3>
+          <h3>{s.label?.[l] ?? tech[s.technology].name}</h3>
           {t.ss_levelLabel[l]} · {t[`ss_level${s.level}`][l]}
           <div class="skill-level flex gap-1.5 my-3" aria-hidden="true">
             {[1, 2, 3, 4, 5].map((n) => (
@@ -71,10 +71,31 @@ const { lang: l } = Astro.props;
     for (const link of skillLinks) {
       if (link === active) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
+      document
+        .getElementById(link.hash.slice(1))
+        ?.toggleAttribute("data-selected", link === active);
     }
   }
   syncSkillSelection();
   window.addEventListener("hashchange", syncSkillSelection);
+  for (const link of skillLinks) {
+    link.addEventListener("click", (event) => {
+      if (
+        event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey
+      ) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+      syncSkillSelection();
+
+      if (event.detail > 0 && link.closest(".is-floating")) link.blur();
+
+      if (matchMedia("(width < 48rem)").matches) {
+        document
+          .getElementById(link.hash.slice(1))
+          ?.scrollIntoView({ block: "nearest" });
+      }
+    });
+  }
   const field = document.querySelector<HTMLElement>(".skill-field")!;
   const motionToggle = document.querySelector<HTMLButtonElement>(
     ".skill-motion-toggle",

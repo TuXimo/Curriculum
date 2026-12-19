@@ -14,3 +14,4 @@ En Netlify vinculá el repositorio. El archivo netlify.toml configura la publica
 - Completá en y es junto a cada texto. translations.ts contiene etiquetas compartidas. La ruta / corresponde al inglés y /es/ al español. Los enlaces anteriores con ?lang=en-US o ?lang=es-ES redirigen a la ruta correspondiente.
 
 Los íconos de tecnologías provienen de Devicon (https://devicon.dev). Los íconos de navegación y contacto usan SVG individuales de Font Awesome Free.
+El ícono de Android proviene de los [recursos gráficos oficiales de Google](https://developer.android.com/distribute/marketing-tools/brand-guidelines). Android is a trademark of Google LLC. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the [Creative Commons 3.0 Attribution License](https://creativecommons.org/licenses/by/3.0/).

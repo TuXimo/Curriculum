@@ -1,6 +1,7 @@
 export const technologies = {
+  ai: { glyph: "ai-tools", name: "AI", icon: "/icons/ai-tools.svg" },
   android: {
-    glyph: "android-plain",
+    glyph: "android-head",
     name: "Android",
     icon: "/icons/android.svg",
   },
@@ -12,7 +13,11 @@ export const technologies = {
     icon: "/icons/blender.svg",
   },
   unity: { glyph: "unity-plain", name: "Unity", icon: "/icons/unity.svg" },
-  blazor: { glyph: "blazor-original", name: "Blazor", icon: "/icons/blazor.svg" },
+  blazor: {
+    glyph: "blazor-original",
+    name: "Blazor",
+    icon: "/icons/blazor.svg",
+  },
   dotnet: { glyph: "dot-net-plain", name: ".NET", icon: "/icons/dotnet.svg" },
   javascript: {
     glyph: "javascript-plain",

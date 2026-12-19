@@ -1,5 +1,5 @@
 export const translations = {
-  ab_DownloadCV: { en: "Download CV", es: "Descargar currículum" },
+  ab_DownloadCV: { en: "Download CV", es: "Descargar CV" },
   ab_Projects: { en: "See my projects", es: "Ver mis proyectos" },
   cs_contactInformation: { en: "Contact Information", es: "Datos de contacto" },
   cs_contactMe: { en: "You can contact me:", es: "Me podés contactar por:" },

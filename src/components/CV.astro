@@ -1,0 +1,54 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Icon from "./Icon.astro";
+import { cv } from "../data/cv";
+import { translations as t } from "../data/translations";
+import type { Lang } from "../types/portfolio";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const es = lang === "es";
+const preview = new URL(cv.pdf[lang]);
+preview.pathname = preview.pathname.replace(/\/export$/, "/preview");
+preview.search = "";
+preview.searchParams.set("hl", lang);
+---
+
+<Layout lang={lang} page="cv">
+  <div class="flex flex-col min-h-[100svh]">
+    <header class="border-b border-[var(--border)]">
+      <div class="wrap flex flex-wrap items-center justify-between gap-x-5 gap-y-2 py-3">
+        <a href={es ? "/es/" : "/"} class="font-semibold">
+          <Icon name="gamepad" class="text-[var(--accent)]" /> {cv.name}
+        </a>
+        <nav
+          class="flex flex-wrap items-center gap-3"
+          aria-label={es ? "Opciones del currículum" : "CV options"}
+        >
+          <a
+            href={es ? "/cv/?lang=en-US" : "/es/cv/"}
+            hreflang={es ? "en" : "es"}
+            class="nav-control inline-flex"
+            aria-label={es ? "Cambiar a inglés" : "Switch to Spanish"}
+          >
+            <Icon name="globe" /> {es ? "EN" : "ES"}
+          </a>
+          <a href={cv.pdf[lang]} class="btn inline-flex items-center gap-2">
+            <Icon name="download" /> {t.ab_DownloadCV[lang]}
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap flex flex-1 flex-col gap-3 py-4">
+      <h1 class="text-xl font-semibold">{t.nav_Resume[lang]}</h1>
+      <iframe
+        class="block w-full flex-1 min-h-[75svh] rounded-lg border border-[var(--border)]"
+        src={preview.href}
+        title={`${t.nav_Resume[lang]} - ${cv.name}`}
+      ></iframe>
+    </main>
+  </div>
+</Layout>

@@ -35,6 +35,7 @@ interface ProjectImage {
 }
 export interface Skill {
   technology: Tech;
+  label?: Text;
   level: 1 | 2 | 3 | 4 | 5;
   description: Text;
 }

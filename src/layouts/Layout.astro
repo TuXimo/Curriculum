@@ -4,11 +4,13 @@ import { cv } from "../data/cv";
 import type { Lang } from "../types/portfolio";
 interface Props {
   lang: Lang;
+  page?: "portfolio" | "cv";
 }
-const { lang } = Astro.props;
-const title = cv.name + " | Portfolio";
+const { lang, page = "portfolio" } = Astro.props;
+const title = cv.name + (page === "cv" ? " | CV" : " | Portfolio");
 const description = cv.summary.map((s) => s[lang]).join(" ");
 const url = new URL(Astro.url.pathname, Astro.site);
+const path = page === "cv" ? "/cv/" : "/";
 ---
 
 <!doctype html>
@@ -24,7 +26,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
       <link
         rel="alternate"
         hreflang={l}
-        href={new URL(l === "en" ? "/" : "/es/", Astro.site)}
+        href={new URL(l === "en" ? path : "/es" + path, Astro.site)}
       />
     ))}
     <meta property="og:title" content={title} />
@@ -39,10 +41,34 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <script is:inline>
       const url = new URL(location.href);
       const legacyCulture = url.searchParams.get("lang");
+      const pageLanguage = document.documentElement.lang;
+      const isCV = /^\/(?:es\/)?cv\/?$/.test(url.pathname);
+      const languageKey = "portfolio-language";
       if (legacyCulture === "en-US" || legacyCulture === "es-ES") {
-        url.pathname = legacyCulture === "es-ES" ? "/es/" : "/";
+        const language = legacyCulture === "es-ES" ? "es" : "en";
+        url.pathname =
+          (language === "es" ? "/es" : "") + (isCV ? "/cv/" : "/");
         url.searchParams.delete("lang");
+        try { localStorage.setItem(languageKey, language); } catch {}
         location.replace(url.href);
+      } else {
+        try {
+          if (
+            isCV && pageLanguage === "en" &&
+            localStorage.getItem(languageKey) === "es"
+          ) {
+            url.pathname = "/es/cv/";
+            location.replace(url.href);
+          } else {
+            const rememberLanguage = () => {
+              try { localStorage.setItem(languageKey, pageLanguage); } catch {}
+            };
+            rememberLanguage();
+            window.addEventListener("pageshow", (event) => {
+              if (event.persisted) rememberLanguage();
+            });
+          }
+        } catch {}
       }
 
       let dark = matchMedia("(prefers-color-scheme:dark)").matches;
@@ -51,6 +77,42 @@ const url = new URL(Astro.url.pathname, Astro.site);
         if (theme === "dark" || theme === "light") dark = theme === "dark";
       } catch {}
       document.documentElement.classList.toggle("dark", dark);
+
+      try {
+        const saved = JSON.parse(
+          sessionStorage.getItem("language-scroll") || "null",
+        );
+        sessionStorage.removeItem("language-scroll");
+        if (saved && saved.url === location.href) {
+          document.documentElement.style.visibility = "hidden";
+          window.addEventListener(
+            "pageshow",
+            () => requestAnimationFrame(() => {
+              try {
+                const section = document.getElementById(saved.section);
+                if (section && Number.isFinite(saved.offset)) {
+                  // Restore the hash after the browser has finished initial navigation.
+                  if (saved.hash) {
+                    const oldURL = location.href;
+                    history.replaceState(history.state, "", saved.hash);
+                    window.dispatchEvent(new HashChangeEvent("hashchange", {
+                      oldURL,
+                      newURL: location.href,
+                    }));
+                  }
+                  window.scrollTo({
+                    top: window.scrollY + section.getBoundingClientRect().top + saved.offset,
+                    behavior: "instant",
+                  });
+                }
+              } finally {
+                document.documentElement.style.removeProperty("visibility");
+              }
+            }),
+            { once: true },
+          );
+        }
+      } catch {}
     </script>
   </head>
   <body>

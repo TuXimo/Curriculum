@@ -84,15 +84,72 @@ const nav = {
   const languageToggle =
     document.querySelector<HTMLAnchorElement>(".language-toggle")!;
   const languagePath = languageToggle.pathname;
+  const sections = [
+    ...document.querySelectorAll<HTMLElement>("main > section[id]"),
+  ];
+  const scrollKey = "language-scroll";
+
+  function currentSection() {
+    const scrollPadding = parseFloat(
+      getComputedStyle(document.documentElement).scrollPaddingTop,
+    );
+    if (
+      window.scrollY + window.innerHeight >=
+      document.documentElement.scrollHeight - 1
+    ) {
+      return sections[sections.length - 1];
+    }
+    return (
+      sections.find(
+        (section) => section.getBoundingClientRect().bottom > scrollPadding + 1,
+      ) ?? sections[sections.length - 1]
+    );
+  }
+
   function syncLanguageLink() {
+    const section = currentSection();
     const target = new URL(languagePath, location.origin);
     target.search = location.search;
     target.searchParams.delete("lang");
-    target.hash = location.hash;
-    languageToggle.href = target.href;
+    target.hash = section.id === "home" ? "" : section.id;
+    if (section.id === "skills" && location.hash.startsWith("#skill-")) {
+      target.hash = location.hash;
+    }
+    if (languageToggle.href !== target.href) languageToggle.href = target.href;
+    return section;
   }
   syncLanguageLink();
   window.addEventListener("hashchange", syncLanguageLink);
+  window.addEventListener("scroll", syncLanguageLink, { passive: true });
+  languageToggle.addEventListener("pointerenter", syncLanguageLink);
+  languageToggle.addEventListener("focus", syncLanguageLink);
+  languageToggle.addEventListener("click", (event) => {
+    const section = syncLanguageLink();
+    if (
+      event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey
+    ) return;
+    if (!languageToggle.hash && window.scrollY === 0) return;
+    try {
+      const target = new URL(languageToggle.href);
+      const hash = target.hash;
+      target.hash = "";
+      sessionStorage.setItem(
+        scrollKey,
+        JSON.stringify({
+          url: target.href,
+          hash,
+          section: section.id,
+          offset: -section.getBoundingClientRect().top,
+        }),
+      );
+      // The destination restores the fragment after loading, without scrolling to it.
+      event.preventDefault();
+      location.assign(target.href);
+    } catch {}
+  });
+
+  window.addEventListener("pageshow", syncLanguageLink);
+
   const theme = document.getElementById("theme")!;
   theme.setAttribute(
     "aria-pressed",

@@ -1,58 +1,61 @@
-export const skills = [
+import type { Skill } from "../types/portfolio";
+
+export const skills: Skill[] = [
   {
     technology: "csharp",
     level: 4,
     description: {
-      en: "Solid experience in C# with a primary focus on video game development in the Unity engine. I have extensive knowledge of design patterns (such as Singleton, Observer, and Factory) and best practices. Additionally, I have worked with .NET to develop web applications using ASP.NET and Blazor.",
-      es: "Sólida experiencia en C# con un enfoque principal en el desarrollo de videojuegos en el motor Unity. Poseo un amplio conocimiento de patrones de diseño (como Singleton, Observer y Factory) y buenas prácticas. Además, he trabajado con .NET en el desarrollo de aplicaciones web con ASP.NET y Blazor.",
+      en: "I use C# to develop gameplay systems, including combat, enemy logic, character movement, scoring, and procedural level generation. I apply design patterns and good practices to structure maintainable code and have worked with ASP.NET and Blazor for web development.",
+      es: "Utilizo C# para desarrollar sistemas de gameplay, incluyendo combate, lógica de enemigos, movimiento de personajes, puntuación y generación procedural de niveles. Aplico patrones de diseño y buenas prácticas para estructurar código mantenible y he trabajado con ASP.NET y Blazor en desarrollo web.",
     },
   },
   {
     technology: "unity",
     level: 4,
     description: {
-      en: "Programmer focused on 3D game development in Unity, including gameplay mechanics, simulators, and user interface (UI) systems. I have experience integrating assets and using Unity Profiler for mobile performance optimization, as well as knowledge of ShaderLab for visual effects.",
-      es: "Programador enfocado en el desarrollo de juegos 3D en Unity, incluyendo mecánicas de juego, simuladores y sistemas de interfaz de usuario (UI). Tengo experiencia integrando recursos y utilizando Unity Profiler para optimizar el rendimiento en móviles, además de conocimientos de ShaderLab para efectos visuales.",
+      en: "I developed and published Tightrope Walker for Android with Unity 6, and worked on combat, animation, and UI systems for The Legend of the Kitsune. I use Unity Profiler to optimize mobile game performance and have knowledge of ShaderLab for visual effects.",
+      es: "Desarrollé y publiqué Tightrope Walker para Android con Unity 6, y trabajé en sistemas de combate, animación e interfaz de usuario para The Legend of the Kitsune. Utilizo Unity Profiler para optimizar el rendimiento en móviles y tengo conocimientos de ShaderLab para efectos visuales.",
     },
   },
   {
     technology: "unrealengine",
     level: 3,
     description: {
-      en: "I have experience with Unreal Engine, including creating 3D environments, integrating assets, and prototyping virtual reality (VR) projects. During my internship I also worked on animation cleanup and optimization in Unreal Engine 5.",
-      es: "Tengo experiencia con Unreal Engine en la creación de entornos 3D, la integración de recursos y el prototipado de proyectos de realidad virtual (VR). Durante mi pasantía también trabajé en la depuración y optimización de animaciones en Unreal Engine 5.",
-    },
-  },
-  {
-    technology: "blender",
-    level: 3,
-    description: {
-      en: "I have modeled and textured in 3D using Blender, focusing on optimizing models with high polygon density and multiple materials. I have experience creating animations from scratch and integrating them directly into my video game projects.",
-      es: "He modelado y texturizado en 3D con Blender, con un enfoque en la optimización de modelos con alta densidad de polígonos y múltiples materiales. Tengo experiencia creando animaciones desde cero e integrándolas directamente en mis proyectos de videojuegos.",
-    },
-  },
-  {
-    technology: "typescript",
-    level: 3,
-    description: {
-      en: "I use JavaScript and TypeScript to develop interactive web experiences. I have worked with Needle Engine in Unity and Three.js for 3D web projects, and with Astro and Tailwind CSS for this portfolio.",
-      es: "Utilizo JavaScript y TypeScript para desarrollar experiencias web interactivas. He trabajado con Needle Engine dentro de Unity y con Three.js para proyectos 3D en la web, además de Astro y Tailwind CSS en este portfolio.",
+      en: "During my internship at Xowen Studios, I worked with Unreal Engine 5 to clean up, optimize, and integrate motion capture animations recorded with Rokoko. I also have experience creating 3D environments, integrating assets, and prototyping virtual reality projects.",
+      es: "Durante mi pasantía en Xowen Studios trabajé con Unreal Engine 5 para depurar, optimizar e integrar animaciones capturadas con Rokoko. También tengo experiencia creando entornos 3D, integrando recursos y prototipando proyectos de realidad virtual.",
     },
   },
   {
     technology: "git",
     level: 4,
     description: {
-      en: "I have experience using Git for both individual and team projects, demonstrating a solid understanding of version control workflows. I strategically use commits and tags as checkpoints to manage the code history. I have worked with platforms like GitHub and GitLab for collaboration and project deployment.",
-      es: "Tengo experiencia en el uso de Git tanto en proyectos individuales como en equipos, demostrando un sólido entendimiento del flujo de trabajo de control de versiones. Utilizo commits y tags de manera estratégica como puntos de control para la gestión del historial de código. He trabajado con plataformas como GitHub y GitLab para la colaboración y el despliegue de proyectos.",
+      en: "I use Git in independent and collaborative projects to manage code history, track changes with commits, and mark releases with tags. I have experience using GitHub and GitLab for collaboration, repository management, and project deployment.",
+      es: "Utilizo Git en proyectos individuales y colaborativos para gestionar el historial del código, registrar cambios mediante commits y marcar versiones con etiquetas. Tengo experiencia con GitHub y GitLab para colaborar, gestionar repositorios y desplegar proyectos.",
     },
   },
   {
-    technology: "photoshop",
-    level: 2,
+    technology: "blender",
+    level: 3,
     description: {
-      en: "Basic knowledge of Adobe Photoshop for image editing, resizing, and adaptation for different platforms. I have experience creating user interface (UI) elements, such as text, for implementation in projects.",
-      es: "Manejo básico de Adobe Photoshop para editar y redimensionar imágenes y adaptarlas a diferentes plataformas. Tengo experiencia creando elementos de interfaz de usuario (UI), como textos, para integrarlos en proyectos.",
+      en: "I use Blender to model, texture, and optimize 3D assets for real-time applications, including materials and polygon reduction. I used Blender in projects such as Tightrope Walker and have experience creating animations and integrating assets into game engines.",
+      es: "Utilizo Blender para modelar, texturizar y optimizar recursos 3D para aplicaciones en tiempo real, incluyendo materiales y reducción de polígonos. Usé Blender en proyectos como Tightrope Walker y tengo experiencia creando animaciones e integrando recursos en motores de videojuegos.",
     },
   },
-] satisfies import("../types/portfolio").Skill[];
+  {
+    technology: "android",
+    level: 3,
+    description: {
+      en: "I develop mobile games for Android with Unity. I independently released Tightrope Walker on Google Play, implementing gyroscope-based controls, gameplay systems, and procedural levels. I have experience adapting gameplay and performance to mobile devices and managing the process from development to publication.",
+      es: "Desarrollo videojuegos para Android con Unity. Publiqué Tightrope Walker de forma independiente en Google Play, implementando controles mediante giroscopio, sistemas de gameplay y niveles procedurales. Tengo experiencia adaptando la jugabilidad y el rendimiento a dispositivos móviles y gestionando el proceso desde el desarrollo hasta la publicación.",
+    },
+  },
+  {
+    technology: "ai",
+    label: { en: "AI Tools", es: "Herramientas de IA" },
+    level: 3,
+    description: {
+      en: "I use OpenAI Codex and Google Antigravity for AI-assisted programming, debugging, code review, and technical documentation. I incorporate coding agents into my development workflow, reviewing proposed changes and verifying their behavior before integration.",
+      es: "Utilizo OpenAI Codex y Google Antigravity para programación asistida por IA, depuración, revisión de código y documentación técnica. Integro agentes de programación en mi flujo de desarrollo, revisando los cambios propuestos y verificando su comportamiento antes de incorporarlos.",
+    },
+  },
+];

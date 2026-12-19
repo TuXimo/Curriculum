@@ -126,8 +126,9 @@ a:hover {
 .details article {
   display: none;
 }
-.details article:target,
-.details:not(:has(:target)) article:first-of-type {
+.details article[data-selected],
+.details:not(:has([data-selected])) article:target,
+.details:not(:has([data-selected], :target)) article:first-of-type {
   display: block;
 }
 #particles {
@@ -237,8 +238,8 @@ a:hover {
   background: transparent;
   will-change: transform;
 }
-.is-floating .skill[aria-current="true"] {
-  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+.is-floating .skill:is(:hover, :focus-visible) {
+  box-shadow: none;
 }
 .is-floating .skill-name {
   display: none;

@@ -1,0 +1,65 @@
+---
+import "../styles/global.css";
+import { cv } from "../data/cv";
+import type { Lang } from "../types/portfolio";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const title = cv.name + " | Portfolio";
+const description = cv.summary.map((s) => s[lang]).join(" ");
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="canonical" href={url} />
+    {["en", "es"].map((l) => (
+      <link
+        rel="alternate"
+        hreflang={l}
+        href={new URL(l === "en" ? "/" : "/es/", Astro.site)}
+      />
+    ))}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta
+      property="og:image"
+      content={new URL("/img/profile.jpg", Astro.site)}
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      try {
+        const query = new URLSearchParams(location.search).get("lang");
+        const explicit = ["en-US", "es-ES"].includes(query);
+        const culture = explicit
+          ? query
+          : location.pathname.startsWith("/es")
+            ? "es-ES"
+            : localStorage.BlazorCulture ||
+              (navigator.language.startsWith("es") ? "es-ES" : "en-US");
+        localStorage.BlazorCulture = culture;
+        const path = culture === "es-ES" ? "/es/" : "/";
+        if (explicit || location.pathname !== path)
+          location.replace(path + location.hash);
+        document.documentElement.classList.toggle(
+          "dark",
+          localStorage.theme
+            ? localStorage.theme === "dark"
+            : matchMedia("(prefers-color-scheme:dark)").matches,
+        );
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

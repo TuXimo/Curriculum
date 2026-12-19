@@ -1,0 +1,330 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { cv } from "../data/cv";
+import { experience } from "../data/experience";
+import { education } from "../data/education";
+import { translations as t } from "../data/translations";
+import { skills } from "../data/skills";
+import { technologies as tech } from "../data/technologies";
+import { projects } from "../data/projects";
+import Card from "./Card.astro";
+import type { Lang } from "../types/portfolio";
+interface Props {
+  lang: Lang;
+}
+const { lang: l } = Astro.props;
+const es = l === "es";
+const date = (v: string | null) =>
+  v
+    ? new Intl.DateTimeFormat(l, {
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      }).format(new Date(v))
+    : es
+      ? "Actualidad"
+      : "Present";
+const nav = {
+  home: t.nav_Home,
+  resume: t.nav_Resume,
+  skills: t.nav_Skills,
+  projects: t.nav_Projects,
+  contact: t.nav_Contact,
+};
+---
+
+<Layout lang={l}>
+  <header class="sticky top-0 z-20 backdrop-blur shadow-sm">
+    <nav class="wrap flex items-center gap-4 h-[70px]">
+      <a href="#home" class="font-bold text-xl sm:text-3xl">
+        <i class="fa-solid fa-gamepad text-blue-600"></i> {cv.name}
+      </a>
+      <button
+        id="menu"
+        aria-expanded="false"
+        aria-controls="links"
+        class="lg:hidden ml-auto"
+        aria-label="Menu"
+      >
+        ☰
+      </button>
+      <div id="links" class="hidden lg:flex gap-4 mx-auto text-neutral-500">
+        {Object.entries(nav).map(([id, name]) => (
+          <a href={"#" + id}>{name[l]}</a>
+        ))}
+      </div>
+      <a href={es ? "/?lang=en-US" : "/es/?lang=es-ES"}>
+        <i class="fa-solid fa-globe"></i> {es ? "EN" : "ES"}
+      </a>
+      <button id="theme" aria-label={t.nav_DarkMode[l]}>
+        ◐
+      </button>
+    </nav>
+  </header>
+  <main>
+    <section id="home" class="relative overflow-hidden">
+      <canvas
+        id="particles"
+        class="absolute inset-0 size-full pointer-events-none"
+        aria-hidden="true"
+      ></canvas>
+      <div class="wrap relative flex flex-col-reverse md:flex-row items-center justify-between gap-10 min-h-[calc(100svh-70px)] py-10 text-center md:text-left">
+        <div>
+          <h1 class="text-4xl lg:text-5xl font-medium mb-3">{cv.title[l]}</h1>
+          <div class="text-xl space-y-4">
+            {cv.summary.map((s) => (
+              <p>{s[l]}</p>
+            ))}
+          </div>
+          <div class="flex flex-row-reverse gap-3 flex-wrap mt-5 justify-center md:justify-end">
+            <a class="btn" download href={cv.pdf[l]}>
+              {t.ab_DownloadCV[l]}
+            </a>
+            <a class="btn" href="#projects">
+              {t.ab_Projects[l]}
+            </a>
+          </div>
+        </div>
+        <img
+          id="portrait"
+          class="rounded-full object-cover size-[min(65vw,350px)] md:max-w-[36vw] md:max-h-[36vw] shadow-lg"
+          src="/img/profile.jpg"
+          alt={cv.name}
+        />
+      </div>
+    </section>
+    <section class="wrap" id="resume">
+      <h2>{nav.resume[l]}</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <h3>{t.rs_xp[l]}</h3>
+          {experience
+            .toSorted((a, b) => b.startDate.localeCompare(a.startDate))
+            .map((e) => (
+              <article class="panel p-6 mb-5">
+                <h4>{e.title[l]}</h4>
+                <strong>{e.company}</strong> · {date(e.startDate)} –{" "}
+                {date(e.endDate)}
+                <ul class="list-disc pl-5 mt-3">
+                  {e.achievements.map((a) => (
+                    <li>{a[l]}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+        </div>
+        <div>
+          <h3>{t.rs_education[l]}</h3>
+          {education.map((e) => (
+            <article class="panel p-6 flex flex-wrap gap-5">
+              <div class="flex-1 min-w-48">
+                <h4>{e.title[l]}</h4>
+                <strong>
+                  {e.institution} · {e.period}
+                </strong>
+                <p>{e.description[l]}</p>
+              </div>
+              <a href={e.image}>
+                <img
+                  class="w-20"
+                  src={e.image}
+                  loading="lazy"
+                  alt={e.title[l]}
+                />
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="wrap" id="skills">
+      <h2>{nav.skills[l]}</h2>
+      <div class="panel grid md:grid-cols-2 min-h-100 overflow-hidden">
+        <div class="skill-field flex flex-wrap items-center justify-center gap-8 p-8">
+          {skills.map(({ technology: k }, i) => (
+            <a
+              href={"#skill-" + i}
+              class="skill"
+              style={`--x:${7 + i * 0.73}s;--y:${5 + ((i * 3) % 7)}s;--delay:-${2 + i * 4.37}s`}
+            >
+              <img
+                class="size-16 lg:size-20"
+                src={tech[k].icon}
+                alt={tech[k].name}
+              />
+            </a>
+          ))}
+        </div>
+        <div class="details p-6 bg-neutral-500/5">
+          {skills.map((s, i) => (
+            <article id={"skill-" + i}>
+              <h3>{tech[s.technology].name}</h3>
+              {t.ss_levelLabel[l]} · {t[`ss_level${s.level}`][l]}
+              <div class="flex gap-1.5 my-3">
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <span
+                    class:list={[
+                      "w-10 h-4 rounded",
+                      n <= s.level ? "bg-[#00ff66]" : "bg-neutral-400",
+                    ]}
+                  />
+                ))}
+              </div>
+              <p>{s.description[l]}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="wrap" id="projects">
+      <h2>{t.ps_myProjects[l]}</h2>
+      <div class="tabs">
+        <input type="radio" id="work" name="tab" checked />
+        <label for="work">{nav.projects[l]}</label>
+        <input type="radio" id="jams" name="tab" />
+        <label for="jams">Jams</label>
+        {(["projects", "jams"] as const).map((c) => (
+          <div class={c}>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {projects
+                .filter((p) => p.category === c)
+                .map((p) => (
+                  <Card p={p} lang={l} />
+                ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+    <section class="wrap text-center pb-20" id="contact">
+      <h2>{t.cs_contactInformation[l]}</h2>
+      <p>{t.cs_contactMe[l]}</p>
+      <ul class="contacts mx-auto mt-4 grid grid-cols-4 max-w-[22rem] text-sm">
+        <li>
+          <a href={"mailto:" + cv.email} title={cv.email}>
+            <i class="fa-solid fa-envelope"></i>Email
+          </a>
+          <button
+            id="copy"
+            aria-label={es ? "Copiar correo" : "Copy email"}
+            data-email={cv.email}
+          >
+            <i class="fa-solid fa-copy"></i>
+          </button>
+        </li>
+        <li>
+          <a href={cv.links.linkedin}>
+            <i class="fa-brands fa-linkedin"></i>LinkedIn
+          </a>
+        </li>
+        <li>
+          <a href={cv.links.github}>
+            <i class="fa-brands fa-github"></i>GitHub
+          </a>
+          <a href={cv.links.gitlab}>
+            <i class="fa-brands fa-gitlab"></i>GitLab
+          </a>
+          <label>
+            <input
+              type="checkbox"
+              class="sr-only"
+              aria-label={
+                es
+                  ? "Alternar entre GitHub y GitLab"
+                  : "Switch between GitHub and GitLab"
+              }
+            />
+            <i class="fa-solid fa-arrows-rotate"></i>
+          </label>
+        </li>
+        <li>
+          <a href={cv.links.telegram}>
+            <i class="fa-brands fa-telegram"></i>Telegram
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <footer class="border-t border-neutral-300 text-center text-sm py-3">
+    © {new Date().getFullYear()} · {cv.name}
+  </footer>
+</Layout>
+<script>
+  import "../particles";
+  const menu = document.getElementById("menu")!;
+  const links = document.getElementById("links")!;
+  function toggle(open: boolean) {
+    links.classList.toggle("hidden", !open);
+    menu.setAttribute("aria-expanded", String(open));
+  }
+  menu.onclick = () => toggle(links.classList.contains("hidden"));
+  links.onclick = () => toggle(false);
+  document.getElementById("theme")!.onclick = () => {
+    const dark = document.documentElement.classList.toggle("dark");
+    try {
+      localStorage.theme = dark ? "dark" : "light";
+    } catch {}
+  };
+  const copy = document.getElementById("copy")!;
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(copy.dataset.email!);
+      const icon = copy.querySelector("i")!;
+      icon.classList.replace("fa-copy", "fa-check");
+      setTimeout(() => icon.classList.replace("fa-check", "fa-copy"), 1800);
+    } catch {
+      prompt("Email", copy.dataset.email);
+    }
+  };
+  const photo = document.getElementById("portrait")!;
+  if (
+    matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)")
+      .matches
+  ) {
+    photo.onpointermove = (e) =>
+      (photo.style.transform = `perspective(600px) rotateY(${(e.offsetX / photo.clientWidth - 0.5) * 20}deg) rotateX(${(0.5 - e.offsetY / photo.clientHeight) * 20}deg)`);
+    photo.onpointerleave = () => (photo.style.transform = "");
+  }
+</script>
+<style>
+  .contacts li {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: 0.25rem;
+    color: #6c757d;
+    padding-top: 2.5rem;
+  }
+  .contacts a i {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #0071c1;
+    font-size: 2rem;
+  }
+  .contacts a:hover i {
+    color: #0d6efd;
+  }
+  .contacts label,
+  .contacts button {
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .contacts label:focus-within {
+    outline: 2px solid #0d6efd;
+  }
+  .contacts label:hover {
+    color: #0d6efd;
+  }
+  .contacts li:has(input:checked) a:first-child,
+  .contacts li:has(input:not(:checked)) a:nth-child(2) {
+    display: none;
+  }
+  @media (max-width: 360px) {
+    .contacts {
+      font-size: 0.75rem;
+    }
+  }
+</style>

@@ -1,0 +1,43 @@
+export const technologies = {
+  android: {
+    glyph: "android-plain",
+    name: "Android",
+    icon: "/icons/android.svg",
+  },
+  csharp: { glyph: "csharp-plain", name: "C#", icon: "/icons/csharp.svg" },
+  blender: {
+    glyph: "blender-original",
+    name: "Blender",
+    icon: "/icons/blender.svg",
+  },
+  unity: { glyph: "unity-plain", name: "Unity", icon: "/icons/unity.svg" },
+  blazor: { glyph: "blazor-original", name: "Blazor", icon: "/icons/blazor.svg" },
+  dotnet: { glyph: "dot-net-plain", name: ".NET", icon: "/icons/dotnet.svg" },
+  javascript: {
+    glyph: "javascript-plain",
+    name: "JavaScript",
+    icon: "/icons/javascript.svg",
+  },
+  json: { glyph: "json-plain", name: "JSON", icon: "/icons/json.svg" },
+  threejs: {
+    glyph: "threejs-original",
+    name: "Three.js",
+    icon: "/icons/threejs.svg",
+  },
+  typescript: {
+    glyph: "typescript-plain",
+    name: "JS/TS",
+    icon: "/icons/typescript.svg",
+  },
+  unrealengine: {
+    glyph: "unrealengine-original",
+    name: "Unreal",
+    icon: "/icons/unrealengine.svg",
+  },
+  git: { glyph: "git-plain", name: "Git", icon: "/icons/git.svg" },
+  photoshop: {
+    glyph: "photoshop-plain",
+    name: "Photoshop",
+    icon: "/icons/photoshop.svg",
+  },
+} as const;

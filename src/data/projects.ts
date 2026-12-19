@@ -1,0 +1,95 @@
+export const projects = [
+  {
+    id: "tightrope_walker",
+    category: "projects",
+    title: {
+      en: "Tightrope Walker: Gyroscope",
+      es: "Tightrope Walker: Gyroscope",
+    },
+    description: {
+      en: "A mobile game developed in Unity, where the character's control is based on the device's gyroscope, simulating the balance of a tightrope walker.",
+      es: "Juego para móviles desarrollado en Unity, donde el control del personaje se basa en el giroscopio del dispositivo, simulando el equilibrio de un funambulista.",
+    },
+    cover: "/img/projects/tw/main.webp",
+    gallery: [
+      "/img/projects/tw/t1.webp",
+      "/img/projects/tw/t2.webp",
+      "/img/projects/tw/t3.webp",
+      "/img/projects/tw/t4.webp",
+    ],
+    technologies: ["android", "csharp", "blender", "unity"],
+    link: "https://play.google.com/store/apps/details?id=com.tuximo.tightropewalker",
+  },
+  {
+    id: "portfolio_website",
+    category: "projects",
+    title: { en: "Portfolio Website", es: "Portafolio Personal" },
+    description: {
+      en: "This portfolio website is built with Blazor .NET, showcasing my skills in web development.",
+      es: "Este sitio web de portafolio está construido con Blazor .NET, mostrando mis habilidades en desarrollo web.",
+    },
+    cover: "/img/projects/portfolio/main.webp",
+    gallery: [],
+    technologies: ["csharp", "blazor", "dotnet", "javascript", "json"],
+    link: "https://maximobrunetti.com.ar",
+  },
+  {
+    id: "interactive_website",
+    category: "projects",
+    title: { en: "Interactive Personal Website", es: "Página Web Interactiva" },
+    description: {
+      en: "An interactive resume hosted on www.3d.maximobrunetti.com.ar, developed with Needle Engine and Three.js to create an immersive experience.",
+      es: "Un currículum interactivo alojado en www.3d.maximobrunetti.com.ar, desarrollado con Needle Engine y Three.js para crear una experiencia inmersiva.",
+    },
+    cover: "/img/projects/3d/m1.webp",
+    gallery: [],
+    technologies: ["threejs", "typescript", "blender", "unity"],
+    link: "https://3d.maximobrunetti.com.ar",
+  },
+  {
+    id: "the_last_laugh",
+    category: "jams",
+    title: { en: "The Last Laugh", es: "La Última Risa" },
+    description: {
+      en: "A game developed for the Global Game Jam 2024.",
+      es: "Juego desarrollado para la Global Game Jam 2024.",
+    },
+    cover: "/img/jams/lr/m1.webp",
+    gallery: [
+      "/img/jams/lr/s1.webp",
+      "/img/jams/lr/s2.webp",
+      "/img/jams/lr/s3.webp",
+    ],
+    technologies: ["csharp", "unity"],
+    link: "https://tinincho.itch.io/la-ultima-risa",
+  },
+  {
+    id: "earthquake_simulator",
+    category: "jams",
+    title: {
+      en: "Earthquake Simulator (University Project)",
+      es: "Simulador de Terremotos (Proyecto Universitario)",
+    },
+    description: {
+      en: "An academic simulator developed for the university, focused on simulating an earthquake and localized in several languages for a global audience.",
+      es: "Simulador académico desarrollado para la universidad, enfocado en simular un terremoto y localizado en varios idiomas para una audiencia global.",
+    },
+    cover: "/img/jams/earths/m1.webp",
+    gallery: ["/img/jams/earths/s1.webp"],
+    technologies: ["csharp", "blender", "unity"],
+    link: "https://tuximo.itch.io/school-earthquake-quiz",
+  },
+  {
+    id: "bitter_surprises",
+    category: "jams",
+    title: { en: "Bitter Surprises", es: "Sorpresas Amargas" },
+    description: {
+      en: "A 2D psychological horror game developed in 3 days for a Game Jam.",
+      es: "Juego de horror psicológico en 2D desarrollado en 3 días para una Game Jam.",
+    },
+    cover: "/img/jams/sa/main.webp",
+    gallery: ["/img/jams/sa/sec.webp"],
+    technologies: ["csharp", "unity"],
+    link: "https://amrasmithandir.itch.io/sorpresas-amargas",
+  },
+] satisfies import("../types/portfolio").Project[];

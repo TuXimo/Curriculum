@@ -4,6 +4,7 @@ export const technologies = {
     name: "Android",
     icon: "/icons/android.svg",
   },
+  astro: { glyph: "astro-plain", name: "Astro", icon: "/icons/astro.svg" },
   csharp: { glyph: "csharp-plain", name: "C#", icon: "/icons/csharp.svg" },
   blender: {
     glyph: "blender-original",
@@ -24,9 +25,14 @@ export const technologies = {
     name: "Three.js",
     icon: "/icons/threejs.svg",
   },
+  tailwindcss: {
+    glyph: "tailwindcss-original",
+    name: "Tailwind CSS",
+    icon: "/icons/tailwindcss.svg",
+  },
   typescript: {
     glyph: "typescript-plain",
-    name: "JS/TS",
+    name: "TypeScript",
     icon: "/icons/typescript.svg",
   },
   unrealengine: {

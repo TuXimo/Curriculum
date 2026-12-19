@@ -1,0 +1,62 @@
+---
+import { cv } from "../data/cv";
+import { translations as t } from "../data/translations";
+import Icon from "./Icon.astro";
+import type { Lang } from "../types/portfolio";
+interface Props {
+  lang: Lang;
+}
+const { lang: l } = Astro.props;
+---
+
+<section id="home" tabindex="-1" class="relative overflow-hidden">
+  <canvas
+    id="particles"
+    class="absolute inset-0 size-full pointer-events-none"
+    aria-hidden="true"
+  ></canvas>
+  <div class="wrap relative flex flex-col-reverse md:flex-row items-center justify-between gap-6 md:gap-10 min-h-[calc(100svh-70px)] py-10 text-center md:text-left">
+    <div class="min-w-0 max-w-[42rem]">
+      <h1 class="text-[clamp(2.3rem,5.2vw,4.5rem)] font-bold tracking-tight leading-[1.05] mb-3">
+        {cv.name}
+      </h1>
+      <p class="hero-role text-xl sm:text-2xl lg:text-3xl font-semibold leading-snug mb-5">
+        {cv.title[l]}
+      </p>
+      <div class="text-base sm:text-lg leading-relaxed space-y-3">
+        {cv.summary.map((s) => (
+          <p>{s[l]}</p>
+        ))}
+      </div>
+      <div class="flex gap-3 flex-wrap mt-6 justify-center md:justify-start">
+        <a class="btn" href="#projects">
+          {t.ab_Projects[l]}
+        </a>
+        <a class="btn btn-outline" href={cv.pdf[l]}>
+          <Icon name="download" /> {t.ab_DownloadCV[l]}
+        </a>
+      </div>
+    </div>
+    <img
+      id="portrait"
+      class="rounded-full object-cover shrink-0 size-[min(65vw,350px)] md:max-w-[36vw] md:max-h-[36vw] shadow-lg"
+      src="/img/profile.jpg"
+      alt={cv.name}
+      width="350"
+      height="350"
+    />
+  </div>
+</section>
+
+<script>
+  import "../particles";
+  const photo = document.getElementById("portrait")!;
+  if (
+    matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)")
+      .matches
+  ) {
+    photo.onpointermove = (e) =>
+      (photo.style.transform = `perspective(600px) rotateY(${(e.offsetX / photo.clientWidth - 0.5) * 20}deg) rotateX(${(0.5 - e.offsetY / photo.clientHeight) * 20}deg)`);
+    photo.onpointerleave = () => (photo.style.transform = "");
+  }
+</script>

@@ -5,13 +5,13 @@ export const experience = [
     startDate: "2025-07",
     endDate: "2025-09",
     title: {
-      en: "Animation Clean Up (Intern)",
-      es: "Clean Up de Animaciones - Pasantia",
+      en: "Animation Cleanup (On-site internship)",
+      es: "Depuración de animaciones (pasantía presencial)",
     },
     achievements: [
       {
-        en: "I performed the animation cleanup and optimization process in Unreal Engine to improve the movement fidelity and project efficiency.",
-        es: "Realicé el proceso de limpieza y optimización de animaciones (cleanup) en Unreal Engine para mejorar la fidelidad de los movimientos y la eficiencia del proyecto.",
+        en: "Debugged and refined motion capture animations recorded with Rokoko, fixing technical issues and optimizing assets in Unreal Engine 5.",
+        es: "Depuré y pulí animaciones de captura de movimiento con Rokoko, corregí errores técnicos y optimicé recursos en Unreal Engine 5.",
       },
       {
         en: "I collaborated in integrating animations into the game engine.",
@@ -21,18 +21,25 @@ export const experience = [
   },
   {
     id: "abi_rached",
-    company: "Abi Rached Studio (Independent Studio)",
-    startDate: "2024-04",
+    company: "Abi Rached Studio · The Legend of the Kitsune",
+    startDate: "2024-07",
     endDate: "2025-08",
-    title: { en: "Unity Programmer", es: "Programador de Unity" },
+    title: {
+      en: "Unity Programmer (Volunteer contributor)",
+      es: "Programador de Unity (colaborador voluntario)",
+    },
     achievements: [
       {
-        en: "Developed and programmed gameplay mechanics and combat systems for a hack and slash style action role-playing game.",
-        es: "Desarrollo y programación de las mecánicas de jugabilidad y sistemas de combate para un videojuego de rol de acción estilo Hack and Slash.",
+        en: "Designed and implemented combat mechanics for an action RPG in the hack-and-slash genre.",
+        es: "Diseñé e implementé mecánicas de combate para un videojuego de rol de acción del género hack and slash.",
       },
       {
-        en: "Responsible for implementing animation systems and enemy logic in Unity.",
-        es: "Responsable de la implementación de sistemas de animación y lógica de enemigos en Unity.",
+        en: "Implemented animation systems and enemy logic in Unity.",
+        es: "Implementé sistemas de animación y lógica de enemigos en Unity.",
+      },
+      {
+        en: "Worked with a team of more than 20 people and coordinated UI development and integration with UI/UX designers.",
+        es: "Trabajé con un equipo de más de 20 personas y coordiné el desarrollo e integración de la interfaz de usuario con el equipo de diseño UI/UX.",
       },
     ],
   },

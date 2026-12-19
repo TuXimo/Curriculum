@@ -1,0 +1,68 @@
+---
+import { translations as t } from "../data/translations";
+import { skills } from "../data/skills";
+import { technologies as tech } from "../data/technologies";
+import type { Lang } from "../types/portfolio";
+interface Props {
+  lang: Lang;
+}
+const { lang: l } = Astro.props;
+---
+
+<section class="wrap" id="skills" tabindex="-1">
+  <h2>{t.nav_Skills[l]}</h2>
+  <div class="panel grid md:grid-cols-2 min-h-100 overflow-hidden">
+    <div class="skill-field">
+      {skills.map(({ technology: k }, i) => (
+        <a
+          href={"#skill-" + i}
+          class="skill"
+          style={`--x:${7 + i * 0.73}s;--y:${5 + ((i * 3) % 7)}s;--delay:-${2 + i * 4.37}s`}
+        >
+          <img
+            class="size-16 lg:size-20"
+            src={tech[k].icon}
+            alt={tech[k].name}
+          />
+          <span class="skill-name" aria-hidden="true">
+            {tech[k].name}
+          </span>
+        </a>
+      ))}
+    </div>
+    <div class="details p-6 bg-neutral-500/5">
+      {skills.map((s, i) => (
+        <article id={"skill-" + i} tabindex="-1">
+          <h3>{tech[s.technology].name}</h3>
+          {t.ss_levelLabel[l]} · {t[`ss_level${s.level}`][l]}
+          <div class="flex gap-1.5 my-3" aria-hidden="true">
+            {[1, 2, 3, 4, 5].map((n) => (
+              <span
+                class:list={[
+                  "w-10 h-4 rounded",
+                  n <= s.level ? "bg-[#00ff66]" : "bg-neutral-400",
+                ]}
+              />
+            ))}
+          </div>
+          <p>{s.description[l]}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const skillLinks = document.querySelectorAll<HTMLAnchorElement>(".skill");
+  function syncSkillSelection() {
+    const active =
+      [...skillLinks].find((link) => link.hash === location.hash) ??
+      skillLinks[0];
+    for (const link of skillLinks) {
+      if (link === active) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  syncSkillSelection();
+  window.addEventListener("hashchange", syncSkillSelection);
+</script>

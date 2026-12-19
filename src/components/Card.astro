@@ -2,65 +2,103 @@
 import type { Project, Lang } from "../types/portfolio";
 import { technologies } from "../data/technologies";
 import { translations } from "../data/translations";
+import Icon from "./Icon.astro";
 interface Props {
   p: Project;
   lang: Lang;
 }
 const { p, lang } = Astro.props;
-const action = p.link?.includes("play.google.com")
-  ? "fa-brands fa-google-play"
+const googlePlay = p.link?.includes("play.google.com");
+const action = googlePlay
+  ? "googlePlay"
   : p.link?.includes("itch.io")
-    ? "fa-brands fa-itch-io"
+    ? "itchIo"
     : p.id === "portfolio_website"
-      ? "fa-solid fa-star"
-      : "fa-solid fa-globe";
+      ? "star"
+      : "globe";
 const Media = p.gallery.length ? "button" : "div";
+const galleryDescription = `gallery-description-${p.id}`;
+const galleryLabel = `gallery-label-${p.id}`;
 ---
 
-<article class="project-card self-start w-full min-w-0 overflow-hidden rounded-t-sm rounded-b-[10px] shadow-lg">
+<article
+  class:list={[
+    "project-card self-start w-full min-w-0 overflow-hidden rounded-[10px] shadow-lg",
+    p.featured && "featured",
+  ]}
+>
   <Media
-    class="relative block w-full aspect-video"
-    aria-label={
-      p.gallery.length
-        ? (lang === "es" ? "Siguiente imagen de " : "Next image of ") +
-          p.title[lang]
-        : undefined
-    }
+    class="project-media relative block w-full aspect-video"
+    aria-labelledby={p.gallery.length ? galleryLabel : undefined}
+    aria-describedby={p.gallery.length ? galleryDescription : undefined}
+    type={p.gallery.length ? "button" : undefined}
   >
-    {[p.cover, ...p.gallery].map((src, i) => (
+    {[p.cover, ...p.gallery].map((image, i) => (
       <img
-        src={src}
+        src={image.src}
         loading="lazy"
-        alt={p.title[lang] + " " + (i + 1)}
+        alt={image.alt[lang]}
         class="absolute inset-0 size-full object-cover motion-safe:transition-opacity duration-500"
         style={{ opacity: i === 0 ? 1 : 0 }}
         aria-hidden={i !== 0}
       />
     ))}
+    {p.gallery.length > 0 && (
+      <span class="gallery-control" id={galleryLabel}>
+        <Icon name="images" />
+        {translations.ps_gallery[lang]}
+        <span data-gallery-count>1/{p.gallery.length + 1}</span>
+        <Icon name="chevronRight" />
+        <span class="sr-only">
+          {(lang === "es" ? "Siguiente imagen de " : "Next image of ") +
+            p.title[lang]}
+        </span>
+      </span>
+    )}
   </Media>
-  <div class="relative bg-[var(--panel)] -mt-10 p-3 md:-mt-[50px] md:p-5">
-    <h4 class="text-[1.4rem] xl:text-[1.75rem] leading-[1.2] font-normal mb-2">
-      {p.title[lang]}
-    </h4>
+  {p.gallery.length > 0 && (
+    <Fragment>
+      <p id={galleryDescription} class="sr-only" data-gallery-description>
+        {p.cover.alt[lang]}
+      </p>
+      <p class="sr-only" data-gallery-status role="status"></p>
+    </Fragment>
+  )}
+  <div class="project-content relative bg-[var(--panel)] p-4 md:p-5">
+    {p.featured && (
+      <p class="featured-label">{translations.ps_featured[lang]}</p>
+    )}
+    <h3 class="project-title">{p.title[lang]}</h3>
     <p class="mb-4">{p.description[lang]}</p>
+    {p.highlights && (
+      <ul class="project-highlights list-disc pl-5 mb-5 space-y-1.5">
+        {p.highlights.map((highlight) => (
+          <li>{highlight[lang]}</li>
+        ))}
+      </ul>
+    )}
     <div class="flex flex-wrap items-end justify-between gap-3">
       {p.link && (
         <a
           href={p.link}
-          class="inline-flex items-center gap-3 rounded border border-[#0d6efd] px-3 py-1.5 hover:bg-[#0d6efd] hover:text-white"
+          class="project-link inline-flex items-center gap-3 rounded px-3 py-1.5"
+          aria-label={`${googlePlay ? translations.ps_googlePlay[lang] : translations.ps_seeProject[lang]}: ${p.title[lang]}`}
         >
-          <i class={action} aria-hidden="true"></i>
-          {translations.ps_seeProject[lang]}
+          <Icon name={action} />
+          {googlePlay
+            ? translations.ps_googlePlay[lang]
+            : translations.ps_seeProject[lang]}
         </a>
       )}
       <div class="flex flex-wrap gap-2 text-2xl leading-none ml-auto">
         {p.technologies.map((k) => (
-          <i
+          <span
             role="img"
             title={technologies[k].name}
             aria-label={technologies[k].name}
-            class={"devicon-" + technologies[k].glyph}
-          ></i>
+            class="technology-icon"
+            style={`--icon: url('/icons/mono/${technologies[k].glyph}.svg')`}
+          ></span>
         ))}
       </div>
     </div>
@@ -69,16 +107,86 @@ const Media = p.gallery.length ? "button" : "div";
 <style>
   .project-card {
     box-shadow: 0 4px 8px #0002;
+    border: 1px solid var(--border);
   }
   :global(.dark) .project-card {
     box-shadow: 0 4px 8px #0008;
   }
-  .project-card i[role="img"] {
+  .technology-icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
     opacity: 0.7;
     transition: opacity 0.2s;
   }
-  .project-card:hover i {
+  .project-card:hover .technology-icon {
     opacity: 1;
+  }
+  .project-card.featured {
+    grid-column: 1 / -1;
+  }
+  .featured .project-media {
+    aspect-ratio: 2 / 1;
+    background: #172a48;
+  }
+  .featured .project-media img {
+    object-fit: contain;
+  }
+  .featured-label {
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+  .project-title {
+    font-size: 1.35rem;
+    line-height: 1.2;
+    margin: 0 0 0.6rem;
+  }
+  .featured .project-title {
+    font-size: clamp(1.55rem, 2.4vw, 2.1rem);
+  }
+  .project-highlights li::marker {
+    color: var(--accent);
+  }
+  .project-link {
+    border: 1px solid var(--accent);
+  }
+  .project-link:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .gallery-control {
+    position: absolute;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.65rem;
+    border-radius: 5px;
+    background: #142235e8;
+    color: white;
+    font-size: 0.8rem;
+  }
+  .project-media:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+  }
+  @media (min-width: 64rem) {
+    .project-card.featured {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+    .featured .project-media {
+      aspect-ratio: auto;
+      min-height: 300px;
+    }
+    .featured .project-content {
+      padding: 1.6rem;
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
     .project-card {
@@ -95,6 +203,9 @@ const Media = p.gallery.length ? "button" : "div";
   )) {
     const card = button.closest("article")!;
     const images = button.querySelectorAll("img");
+    const count = button.querySelector("[data-gallery-count]")!;
+    const description = card.querySelector("[data-gallery-description]")!;
+    const status = card.querySelector("[data-gallery-status]")!;
     let current = 0;
     let timer: number | undefined;
     function show(index: number) {
@@ -103,6 +214,8 @@ const Media = p.gallery.length ? "button" : "div";
       current = index;
       images[current].style.opacity = "1";
       images[current].ariaHidden = "false";
+      count.textContent = `${current + 1}/${images.length}`;
+      description.textContent = images[current].alt;
     }
     function next() {
       show((current + 1) % images.length);
@@ -110,20 +223,23 @@ const Media = p.gallery.length ? "button" : "div";
     button.onclick = () => {
       clearInterval(timer);
       next();
+      status.textContent = `${count.textContent}: ${images[current].alt}`;
     };
     card.onpointerenter = (e) => {
       if (
         e.pointerType === "mouse" &&
+        !card.matches(":focus-within") &&
         matchMedia("(prefers-reduced-motion:no-preference)").matches
       ) {
         clearInterval(timer);
         timer = window.setInterval(next, 1800);
       }
     };
+    card.addEventListener("focusin", () => clearInterval(timer));
     card.onpointerleave = (e) => {
       if (e.pointerType === "mouse") {
         clearInterval(timer);
-        show(0);
+        if (!card.matches(":focus-within")) show(0);
       }
     };
   }

@@ -37,26 +37,20 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={url} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
+      const url = new URL(location.href);
+      const legacyCulture = url.searchParams.get("lang");
+      if (legacyCulture === "en-US" || legacyCulture === "es-ES") {
+        url.pathname = legacyCulture === "es-ES" ? "/es/" : "/";
+        url.searchParams.delete("lang");
+        location.replace(url.href);
+      }
+
+      let dark = matchMedia("(prefers-color-scheme:dark)").matches;
       try {
-        const query = new URLSearchParams(location.search).get("lang");
-        const explicit = ["en-US", "es-ES"].includes(query);
-        const culture = explicit
-          ? query
-          : location.pathname.startsWith("/es")
-            ? "es-ES"
-            : localStorage.BlazorCulture ||
-              (navigator.language.startsWith("es") ? "es-ES" : "en-US");
-        localStorage.BlazorCulture = culture;
-        const path = culture === "es-ES" ? "/es/" : "/";
-        if (explicit || location.pathname !== path)
-          location.replace(path + location.hash);
-        document.documentElement.classList.toggle(
-          "dark",
-          localStorage.theme
-            ? localStorage.theme === "dark"
-            : matchMedia("(prefers-color-scheme:dark)").matches,
-        );
+        const theme = localStorage.getItem("theme");
+        if (theme === "dark" || theme === "light") dark = theme === "dark";
       } catch {}
+      document.documentElement.classList.toggle("dark", dark);
     </script>
   </head>
   <body>

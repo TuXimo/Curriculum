@@ -1,11 +1,12 @@
 @import "tailwindcss";
-@import "@fortawesome/fontawesome-free/css/all.min.css";
-@import "devicon/devicon-base.css";
 :root {
   --bg: white;
   --fg: #212529;
   --panel: white;
   --border: #dee2e6;
+  --accent: #1b6ec2;
+  --hero-accent: #124c86;
+  --muted: #59636d;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   scroll-padding-top: 80px;
 }
@@ -14,11 +15,21 @@
   --fg: #f1f1f1;
   --panel: #1e1e1e;
   --border: #444;
+  --accent: #80b9f4;
+  --hero-accent: var(--accent);
+  --muted: #b0b8c2;
   color-scheme: dark;
 }
 body {
   background: var(--bg);
   color: var(--fg);
+}
+.ui-icon {
+  display: inline-block;
+  width: auto;
+  height: 1em;
+  flex-shrink: 0;
+  vertical-align: -0.125em;
 }
 header {
   background: color-mix(in srgb, var(--bg) 90%, transparent);
@@ -49,7 +60,27 @@ button {
 }
 button:hover,
 a:hover {
-  color: #0d6efd;
+  color: var(--accent);
+}
+:where(a, button, input):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 30;
+  padding: 0.6rem 1rem;
+  background: var(--panel);
+  color: var(--accent);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+#links {
+  color: var(--muted);
 }
 .btn {
   background: #1b6ec2;
@@ -57,10 +88,34 @@ a:hover {
   border-radius: 6px;
   padding: 0.6rem 1rem;
 }
-.btn:hover,
-.dark .btn {
-  background: #0d6efd;
+.btn:hover {
+  background: #155a9f;
   color: white;
+}
+.btn.btn-outline {
+  background: var(--panel);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.btn.btn-outline:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+.hero-role {
+  color: var(--hero-accent);
+}
+.nav-control {
+  min-width: 40px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+.nav-control:is(:hover, :focus-visible) {
+  background: var(--panel);
+  color: var(--accent);
 }
 .panel {
   background: var(--panel);
@@ -83,32 +138,73 @@ a:hover {
 }
 .skill-field {
   position: relative;
-  min-height: 320px;
-  container-type: size;
-  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
 }
 .skill {
-  border-radius: 12px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.55rem 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-align: center;
+}
+.skill-name {
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+.dark .skill img[src$="/unity.svg"],
+.dark .skill img[src$="/unrealengine.svg"] {
+  filter: invert(1);
+}
+.skill[aria-current="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 .skill:is(:hover, :focus-visible) {
   z-index: 1;
   background: var(--panel);
   box-shadow: 0 0 18px #0d6efd77;
 }
+.skill:focus-visible {
+  outline-offset: -2px;
+}
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+@media (min-width: 48rem) and (not (pointer: coarse)) and (prefers-reduced-motion: no-preference) {
+  .skill-field {
+    display: block;
+    min-height: 320px;
+    padding: 2rem;
+    container-type: size;
+    overflow: hidden;
   }
   .skill {
     position: absolute;
     left: 0;
     top: 0;
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
     animation:
       horizontal var(--x) linear var(--delay) infinite alternate,
       vertical var(--y) linear var(--delay) infinite alternate;
   }
   .skill:is(:hover, :focus-visible, :active) {
     animation-play-state: paused;
+  }
+  .skill-name {
+    display: none;
   }
   @keyframes horizontal {
     to {
@@ -119,11 +215,6 @@ a:hover {
     to {
       transform: translateY(calc(100cqh - 100%));
     }
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .skill-field {
-    container-type: normal;
   }
 }
 @media (width<64rem) {
@@ -140,7 +231,8 @@ a:hover {
   }
 }
 @media (width<400px) {
-  nav i {
+  .brand .ui-icon,
+  .language-toggle .ui-icon {
     display: none !important;
   }
 }
@@ -161,7 +253,7 @@ main section:not(#home) {
   display: inline-block;
   cursor: pointer;
   padding: 0.6rem 1rem;
-  color: #0d6efd;
+  color: var(--accent);
 }
 .tabs input:checked + label {
   border: 1px solid var(--border);
@@ -174,8 +266,9 @@ main section:not(#home) {
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
 }
-#work:checked ~ .jams,
-#jams:checked ~ .projects {
+#work:checked ~ :is(.jams, .university),
+#jams:checked ~ :is(.projects, .university),
+#university:checked ~ :is(.projects, .jams) {
   display: none;
 }
 @media (min-width: 80rem) {
@@ -189,6 +282,12 @@ main section:not(#home) {
   border-radius: 4px 4px 0 0;
   margin-bottom: -1px;
 }
+@media (width<400px) {
+  .tabs label {
+    padding: 0.5rem 0.65rem;
+    font-size: 0.875rem;
+  }
+}
 .tabs input:checked + label {
   background: var(--panel);
   border-bottom-color: var(--panel);
@@ -198,5 +297,5 @@ main section:not(#home) {
   border-color: #666 #666 #2a2a2a;
 }
 .dark .tabs > div {
-  border-color: #dee2e6;
+  border-color: var(--border);
 }

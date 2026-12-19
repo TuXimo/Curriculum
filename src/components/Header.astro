@@ -1,0 +1,108 @@
+---
+import { cv } from "../data/cv";
+import { translations as t } from "../data/translations";
+import Icon from "./Icon.astro";
+import type { Lang } from "../types/portfolio";
+interface Props {
+  lang: Lang;
+}
+const { lang: l } = Astro.props;
+const es = l === "es";
+const nav = {
+  home: t.nav_Home,
+  resume: t.nav_Resume,
+  skills: t.nav_Skills,
+  projects: t.nav_Projects,
+  contact: t.nav_Contact,
+};
+---
+
+<header class="sticky top-0 z-20 backdrop-blur shadow-sm">
+  <nav
+    aria-label={es ? "Navegación principal" : "Main navigation"}
+    class="wrap flex items-center gap-1 sm:gap-4 h-[70px]"
+  >
+    <a
+      href="#home"
+      class="brand flex items-center gap-2 font-bold text-lg sm:text-3xl whitespace-nowrap"
+    >
+      <Icon name="gamepad" class="text-blue-600" /> {cv.name}
+    </a>
+    <button
+      id="menu"
+      aria-expanded="false"
+      aria-controls="links"
+      class="nav-control inline-flex lg:hidden ml-auto"
+      aria-label={es ? "Menú" : "Menu"}
+    >
+      <Icon name="bars" />
+    </button>
+    <div id="links" class="hidden lg:flex gap-4 mx-auto">
+      {Object.entries(nav).map(([id, name]) => (
+        <a href={"#" + id}>{name[l]}</a>
+      ))}
+    </div>
+    <a
+      class="nav-control inline-flex language-toggle"
+      href={es ? "/" : "/es/"}
+      hreflang={es ? "en" : "es"}
+      aria-label={es ? "EN - Cambiar a inglés" : "ES - Switch to Spanish"}
+    >
+      <Icon name="globe" /> {es ? "EN" : "ES"}
+    </a>
+    <button
+      id="theme"
+      class="nav-control inline-flex"
+      aria-label={t.nav_DarkMode[l]}
+      aria-pressed="false"
+    >
+      <Icon name="theme" />
+    </button>
+  </nav>
+</header>
+
+<script>
+  const menu = document.getElementById("menu")!;
+  const links = document.getElementById("links")!;
+  function toggle(open: boolean) {
+    links.classList.toggle("hidden", !open);
+    menu.setAttribute("aria-expanded", String(open));
+  }
+  menu.onclick = () => toggle(links.classList.contains("hidden"));
+  links.onclick = (event) => {
+    if ((event.target as Element).closest("a")) toggle(false);
+  };
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      menu.getAttribute("aria-expanded") === "true"
+    ) {
+      toggle(false);
+      menu.focus();
+    }
+  });
+  const languageToggle =
+    document.querySelector<HTMLAnchorElement>(".language-toggle")!;
+  const languagePath = languageToggle.pathname;
+  function syncLanguageLink() {
+    const target = new URL(languagePath, location.origin);
+    target.search = location.search;
+    target.searchParams.delete("lang");
+    target.hash = location.hash;
+    languageToggle.href = target.href;
+  }
+  syncLanguageLink();
+  window.addEventListener("hashchange", syncLanguageLink);
+  const theme = document.getElementById("theme")!;
+  theme.setAttribute(
+    "aria-pressed",
+    String(document.documentElement.classList.contains("dark")),
+  );
+  theme.onclick = () => {
+    const dark = document.documentElement.classList.toggle("dark");
+    theme.setAttribute("aria-pressed", String(dark));
+    try {
+      localStorage.theme = dark ? "dark" : "light";
+    } catch {}
+  };
+</script>

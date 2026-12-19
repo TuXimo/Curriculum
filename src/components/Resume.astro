@@ -1,0 +1,82 @@
+---
+import { cv } from "../data/cv";
+import { translations as t } from "../data/translations";
+import { experience } from "../data/experience";
+import { education } from "../data/education";
+import type { Lang } from "../types/portfolio";
+interface Props {
+  lang: Lang;
+}
+const { lang: l } = Astro.props;
+const es = l === "es";
+const date = (v: string | null) =>
+  v
+    ? new Intl.DateTimeFormat(l, {
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      }).format(new Date(v))
+    : es
+      ? "Actualidad"
+      : "Present";
+---
+
+<section class="wrap" id="resume" tabindex="-1">
+  <h2>{t.nav_Resume[l]}</h2>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div>
+      <h3>{t.rs_xp[l]}</h3>
+      {experience
+        .toSorted((a, b) => b.startDate.localeCompare(a.startDate))
+        .map((e) => (
+          <article class="panel p-6 mb-5">
+            <h4>{e.title[l]}</h4>
+            <strong>{e.company}</strong> · {date(e.startDate)} –{" "}
+            {date(e.endDate)}
+            <ul class="list-disc pl-5 mt-3">
+              {e.achievements.map((a) => (
+                <li>{a[l]}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+    </div>
+    <div>
+      <h3>{t.rs_education[l]}</h3>
+      {education.map((e) => (
+        <article class="panel p-6 mb-5 flex flex-wrap gap-5">
+          <div class="flex-1 min-w-48">
+            <h4>{e.title[l]}</h4>
+            <strong>
+              {e.institution} · {e.period[l]}
+            </strong>
+            {e.description && <p>{e.description[l]}</p>}
+          </div>
+          {e.image && (
+            <a
+              href={e.image}
+              aria-label={
+                (es ? "Ver diploma de " : "View diploma for ") + e.title[l]
+              }
+            >
+              <img
+                class="w-20"
+                src={e.image}
+                loading="lazy"
+                alt={(es ? "Diploma de " : "Diploma for ") + e.title[l]}
+              />
+            </a>
+          )}
+        </article>
+      ))}
+      <h3>{t.rs_languages[l]}</h3>
+      <ul class="panel p-6 space-y-2">
+        {cv.languages.map((language) => (
+          <li>
+            <strong>{language.name[l]}</strong> · {language.level[l]}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

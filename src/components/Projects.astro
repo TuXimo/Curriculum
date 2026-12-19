@@ -1,0 +1,50 @@
+---
+import { translations as t } from "../data/translations";
+import { projects } from "../data/projects";
+import Card from "./Card.astro";
+import type { Lang } from "../types/portfolio";
+interface Props {
+  lang: Lang;
+}
+const { lang: l } = Astro.props;
+const categories = [
+  { id: "work", key: "projects", label: t.nav_Projects[l] },
+  { id: "jams", key: "jams", label: t.ps_jams[l] },
+  { id: "university", key: "university", label: t.ps_university[l] },
+] as const;
+---
+
+<section class="wrap" id="projects" tabindex="-1">
+  <h2>{t.ps_myProjects[l]}</h2>
+  <fieldset class="tabs">
+    <legend class="sr-only">{t.ps_categories[l]}</legend>
+    {categories.map(({ id, key, label }) => (
+      <Fragment>
+        <input
+          type="radio"
+          id={id}
+          name="tab"
+          aria-controls={`category-${key}`}
+          checked={id === "work"}
+        />
+        <label for={id}>{label}</label>
+      </Fragment>
+    ))}
+    {categories.map(({ key }) => (
+      <div class={key} id={`category-${key}`}>
+        <div
+          class:list={[
+            "grid md:grid-cols-2 gap-6",
+            key !== "projects" && "lg:grid-cols-3",
+          ]}
+        >
+          {projects
+            .filter((p) => p.category === key)
+            .map((p) => (
+              <Card p={p} lang={l} />
+            ))}
+        </div>
+      </div>
+    ))}
+  </fieldset>
+</section>

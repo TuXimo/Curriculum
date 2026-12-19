@@ -1,0 +1,51 @@
+---
+import Gamepad from "@fortawesome/fontawesome-free/svgs/solid/gamepad.svg";
+import Bars from "@fortawesome/fontawesome-free/svgs/solid/bars.svg";
+import Globe from "@fortawesome/fontawesome-free/svgs/solid/globe.svg";
+import Theme from "@fortawesome/fontawesome-free/svgs/solid/circle-half-stroke.svg";
+import Download from "@fortawesome/fontawesome-free/svgs/solid/download.svg";
+import Envelope from "@fortawesome/fontawesome-free/svgs/solid/envelope.svg";
+import Copy from "@fortawesome/fontawesome-free/svgs/solid/copy.svg";
+import Check from "@fortawesome/fontawesome-free/svgs/solid/check.svg";
+import Rotate from "@fortawesome/fontawesome-free/svgs/solid/arrows-rotate.svg";
+import Star from "@fortawesome/fontawesome-free/svgs/solid/star.svg";
+import Images from "@fortawesome/fontawesome-free/svgs/solid/images.svg";
+import ChevronRight from "@fortawesome/fontawesome-free/svgs/solid/chevron-right.svg";
+import LinkedIn from "@fortawesome/fontawesome-free/svgs/brands/linkedin.svg";
+import GitHub from "@fortawesome/fontawesome-free/svgs/brands/github.svg";
+import GitLab from "@fortawesome/fontawesome-free/svgs/brands/gitlab.svg";
+import Telegram from "@fortawesome/fontawesome-free/svgs/brands/telegram.svg";
+import GooglePlay from "@fortawesome/fontawesome-free/svgs/brands/google-play.svg";
+import ItchIo from "@fortawesome/fontawesome-free/svgs/brands/itch-io.svg";
+
+const icons = {
+  gamepad: Gamepad,
+  bars: Bars,
+  globe: Globe,
+  theme: Theme,
+  download: Download,
+  envelope: Envelope,
+  copy: Copy,
+  check: Check,
+  rotate: Rotate,
+  star: Star,
+  images: Images,
+  chevronRight: ChevronRight,
+  linkedin: LinkedIn,
+  github: GitHub,
+  gitlab: GitLab,
+  telegram: Telegram,
+  googlePlay: GooglePlay,
+  itchIo: ItchIo,
+};
+
+interface Props {
+  name: keyof typeof icons;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const Svg = icons[name];
+---
+
+<Svg class:list={["ui-icon", className]} aria-hidden="true" focusable="false" />

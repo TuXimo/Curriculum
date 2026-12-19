@@ -1,0 +1,149 @@
+---
+import { cv } from "../data/cv";
+import { translations as t } from "../data/translations";
+import Icon from "./Icon.astro";
+import type { Lang } from "../types/portfolio";
+interface Props {
+  lang: Lang;
+}
+const { lang: l } = Astro.props;
+const es = l === "es";
+---
+
+<section class="wrap text-center pb-20" id="contact" tabindex="-1">
+  <h2>{t.cs_contactInformation[l]}</h2>
+  <p class="mb-3 text-[var(--muted)]">
+    {cv.location} · {cv.availability[l]}
+  </p>
+  <p>{t.cs_contactMe[l]}</p>
+  <ul class="contacts mx-auto mt-4 grid grid-cols-4 max-w-[22rem] text-sm">
+    <li>
+      <a href={"mailto:" + cv.email} title={cv.email}>
+        <Icon name="envelope" />
+        Email
+      </a>
+      <button
+        id="copy"
+        aria-label={es ? "Copiar correo" : "Copy email"}
+        data-email={cv.email}
+      >
+        <Icon name="copy" class="copy-idle" />
+        <Icon name="check" class="copy-done" />
+      </button>
+      <span
+        id="copy-status"
+        class="sr-only"
+        role="status"
+        data-copied-message={es ? "Correo copiado" : "Email copied"}
+      ></span>
+    </li>
+    <li>
+      <a href={cv.links.linkedin}>
+        <Icon name="linkedin" />
+        LinkedIn
+      </a>
+    </li>
+    <li>
+      <a href={cv.links.github}>
+        <Icon name="github" />
+        GitHub
+      </a>
+      <a href={cv.links.gitlab}>
+        <Icon name="gitlab" />
+        GitLab
+      </a>
+      <label>
+        <input
+          type="checkbox"
+          class="sr-only"
+          aria-label={
+            es
+              ? "Alternar entre GitHub y GitLab"
+              : "Switch between GitHub and GitLab"
+          }
+        />
+        <Icon name="rotate" />
+      </label>
+    </li>
+    <li>
+      <a href={cv.links.telegram}>
+        <Icon name="telegram" />
+        Telegram
+      </a>
+    </li>
+  </ul>
+</section>
+
+<script>
+  const copy = document.getElementById("copy")!;
+  const status = document.getElementById("copy-status")!;
+  let copyTimer: ReturnType<typeof setTimeout>;
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(copy.dataset.email!);
+      copy.dataset.copied = "true";
+      status.textContent = status.dataset.copiedMessage!;
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        delete copy.dataset.copied;
+        status.textContent = "";
+      }, 1800);
+    } catch {
+      prompt("Email", copy.dataset.email);
+    }
+  };
+</script>
+
+<style>
+  .contacts li {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: 0.25rem;
+    color: var(--muted);
+  }
+  .contacts a :global(.ui-icon) {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--accent);
+    font-size: 2rem;
+  }
+  .contacts a:hover :global(.ui-icon) {
+    color: var(--accent);
+  }
+  .contacts a {
+    padding-top: 2.5rem;
+    min-height: 44px;
+  }
+  .contacts label,
+  .contacts button {
+    cursor: pointer;
+    font-size: 1rem;
+    display: inline-grid;
+    place-items: center;
+    min-width: 24px;
+    min-height: 24px;
+  }
+  .contacts label:focus-within {
+    outline: 2px solid var(--accent);
+  }
+  .contacts label:hover {
+    color: var(--accent);
+  }
+  #copy:not([data-copied]) :global(.copy-done),
+  #copy[data-copied] :global(.copy-idle) {
+    display: none;
+  }
+  .contacts li:has(input:checked) a:first-child,
+  .contacts li:has(input:not(:checked)) a:nth-child(2) {
+    display: none;
+  }
+  @media (max-width: 360px) {
+    .contacts {
+      font-size: 0.75rem;
+    }
+  }
+</style>

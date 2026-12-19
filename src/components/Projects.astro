@@ -8,9 +8,8 @@ interface Props {
 }
 const { lang: l } = Astro.props;
 const categories = [
-  { id: "work", key: "projects", label: t.nav_Projects[l] },
-  { id: "jams", key: "jams", label: t.ps_jams[l] },
-  { id: "university", key: "university", label: t.ps_university[l] },
+  { id: "work", key: "projects", label: t.ps_mainProjects[l] },
+  { id: "extras", key: "extras", label: t.ps_otherProjects[l] },
 ] as const;
 ---
 
@@ -39,7 +38,11 @@ const categories = [
           ]}
         >
           {projects
-            .filter((p) => p.category === key)
+            .filter((p) =>
+              key === "projects"
+                ? p.category === "projects"
+                : p.category !== "projects",
+            )
             .map((p) => (
               <Card p={p} lang={l} />
             ))}

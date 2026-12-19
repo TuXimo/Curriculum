@@ -37,7 +37,7 @@ export const technologies = {
   },
   unrealengine: {
     glyph: "unrealengine-original",
-    name: "Unreal",
+    name: "Unreal Engine",
     icon: "/icons/unrealengine.svg",
   },
   git: { glyph: "git-plain", name: "Git", icon: "/icons/git.svg" },

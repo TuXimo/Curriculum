@@ -2,6 +2,7 @@
 import { translations as t } from "../data/translations";
 import { skills } from "../data/skills";
 import { technologies as tech } from "../data/technologies";
+import Icon from "./Icon.astro";
 import type { Lang } from "../types/portfolio";
 interface Props {
   lang: Lang;
@@ -13,12 +14,9 @@ const { lang: l } = Astro.props;
   <h2>{t.nav_Skills[l]}</h2>
   <div class="panel grid md:grid-cols-2 min-h-100 overflow-hidden">
     <div class="skill-field">
+      <p class="skill-field-hint">{t.ss_select[l]}</p>
       {skills.map(({ technology: k }, i) => (
-        <a
-          href={"#skill-" + i}
-          class="skill"
-          style={`--x:${7 + i * 0.73}s;--y:${5 + ((i * 3) % 7)}s;--delay:-${2 + i * 4.37}s`}
-        >
+        <a href={"#skill-" + i} class="skill">
           <img
             class="size-16 lg:size-20"
             src={tech[k].icon}
@@ -30,17 +28,28 @@ const { lang: l } = Astro.props;
         </a>
       ))}
     </div>
-    <div class="details p-6 bg-neutral-500/5">
+    <div class="details relative p-6 bg-neutral-500/5">
+      <button
+        type="button"
+        class="skill-motion-toggle"
+        aria-label={t.ss_pause[l]}
+        title={t.ss_pause[l]}
+        data-pause-label={t.ss_pause[l]}
+        data-resume-label={t.ss_resume[l]}
+      >
+        <Icon name="pause" class="motion-pause" />
+        <Icon name="play" class="motion-play" />
+      </button>
       {skills.map((s, i) => (
         <article id={"skill-" + i} tabindex="-1">
           <h3>{tech[s.technology].name}</h3>
           {t.ss_levelLabel[l]} · {t[`ss_level${s.level}`][l]}
-          <div class="flex gap-1.5 my-3" aria-hidden="true">
+          <div class="skill-level flex gap-1.5 my-3" aria-hidden="true">
             {[1, 2, 3, 4, 5].map((n) => (
               <span
                 class:list={[
-                  "w-10 h-4 rounded",
-                  n <= s.level ? "bg-[#00ff66]" : "bg-neutral-400",
+                  "w-10 h-3 rounded-sm",
+                  n <= s.level ? "skill-level-filled" : "skill-level-empty",
                 ]}
               />
             ))}
@@ -53,6 +62,7 @@ const { lang: l } = Astro.props;
 </section>
 
 <script>
+  import { setupSkillMotion } from "../skill-motion";
   const skillLinks = document.querySelectorAll<HTMLAnchorElement>(".skill");
   function syncSkillSelection() {
     const active =
@@ -65,4 +75,9 @@ const { lang: l } = Astro.props;
   }
   syncSkillSelection();
   window.addEventListener("hashchange", syncSkillSelection);
+  const field = document.querySelector<HTMLElement>(".skill-field")!;
+  const motionToggle = document.querySelector<HTMLButtonElement>(
+    ".skill-motion-toggle",
+  )!;
+  setupSkillMotion(field, motionToggle);
 </script>

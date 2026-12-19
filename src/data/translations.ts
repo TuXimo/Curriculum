@@ -16,8 +16,8 @@ export const translations = {
   ps_googlePlay: { en: "View on Google Play", es: "Ver en Google Play" },
   ps_gallery: { en: "Gallery", es: "Galería" },
   ps_categories: { en: "Project categories", es: "Categorías de proyectos" },
-  ps_university: { en: "University projects", es: "Universitarios" },
-  ps_jams: { en: "Game jams", es: "Jams" },
+  ps_mainProjects: { en: "Main projects", es: "Proyectos principales" },
+  ps_otherProjects: { en: "Jams & university", es: "Jams y universitarios" },
   ps_seeProject: { en: "See project", es: "Ver proyecto" },
   rs_education: { en: "Education", es: "Educación" },
   rs_xp: { en: "Professional Experience", es: "Experiencia profesional" },
@@ -28,4 +28,7 @@ export const translations = {
   ss_level4: { en: "Advanced", es: "Avanzado" },
   ss_level5: { en: "Expert", es: "Experto" },
   ss_levelLabel: { en: "Level", es: "Nivel" },
+  ss_select: { en: "Select a skill", es: "Seleccioná una habilidad" },
+  ss_pause: { en: "Pause motion", es: "Pausar movimiento" },
+  ss_resume: { en: "Resume motion", es: "Reanudar movimiento" },
 } as const;

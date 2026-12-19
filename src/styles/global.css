@@ -127,7 +127,7 @@ a:hover {
   display: none;
 }
 .details article:target,
-.details:not(:has(:target)) article:first-child {
+.details:not(:has(:target)) article:first-of-type {
   display: block;
 }
 #particles {
@@ -143,6 +143,32 @@ a:hover {
   align-content: center;
   gap: 0.5rem;
   padding: 1rem;
+}
+.skill-field-hint {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.skill-motion-toggle {
+  display: none;
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.skill-motion-toggle:hover {
+  background: var(--panel);
+  color: var(--accent);
+}
+.skill-motion-toggle:not([data-paused]) .motion-play,
+.skill-motion-toggle[data-paused] .motion-pause {
+  display: none;
 }
 .skill {
   display: grid;
@@ -166,6 +192,7 @@ a:hover {
 .skill[aria-current="true"] {
   border-color: var(--accent);
   color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, var(--panel));
 }
 .skill:is(:hover, :focus-visible) {
   z-index: 1;
@@ -175,46 +202,64 @@ a:hover {
 .skill:focus-visible {
   outline-offset: -2px;
 }
+.skill-level-filled {
+  background: var(--accent);
+}
+.skill-level-empty {
+  background: var(--border);
+}
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
 }
-@media (min-width: 48rem) and (not (pointer: coarse)) and (prefers-reduced-motion: no-preference) {
-  .skill-field {
-    display: block;
-    min-height: 320px;
-    padding: 2rem;
-    container-type: size;
-    overflow: hidden;
-  }
-  .skill {
-    position: absolute;
-    left: 0;
-    top: 0;
-    display: block;
-    padding: 0;
-    border: 0;
-    border-radius: 12px;
-    animation:
-      horizontal var(--x) linear var(--delay) infinite alternate,
-      vertical var(--y) linear var(--delay) infinite alternate;
-  }
-  .skill:is(:hover, :focus-visible, :active) {
-    animation-play-state: paused;
-  }
-  .skill-name {
-    display: none;
-  }
-  @keyframes horizontal {
-    to {
-      translate: calc(100cqw - 100%) 0;
-    }
-  }
-  @keyframes vertical {
-    to {
-      transform: translateY(calc(100cqh - 100%));
-    }
+.skill-field.is-floating {
+  display: block;
+  min-height: 400px;
+  padding: 0;
+  overflow: hidden;
+}
+.is-floating .skill-field-hint {
+  display: none;
+}
+.skill-field.is-floating + .details .skill-motion-toggle {
+  display: inline-flex;
+}
+.is-floating .skill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 68px;
+  height: 68px;
+  padding: 1px;
+  gap: 0;
+  border-color: transparent;
+  background: transparent;
+  will-change: transform;
+}
+.is-floating .skill[aria-current="true"] {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.is-floating .skill-name {
+  display: none;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.2rem 0.35rem;
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--fg);
+  white-space: nowrap;
+  font-size: 0.75rem;
+}
+.is-floating .skill:is(:hover, :focus-visible) .skill-name {
+  display: block;
+}
+@media (width>=64rem) {
+  .is-floating .skill {
+    width: 84px;
+    height: 84px;
   }
 }
 @media (width<64rem) {
@@ -266,9 +311,8 @@ main section:not(#home) {
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
 }
-#work:checked ~ :is(.jams, .university),
-#jams:checked ~ :is(.projects, .university),
-#university:checked ~ :is(.projects, .jams) {
+#work:checked ~ .extras,
+#extras:checked ~ .projects {
   display: none;
 }
 @media (min-width: 80rem) {
@@ -283,9 +327,17 @@ main section:not(#home) {
   margin-bottom: -1px;
 }
 @media (width<400px) {
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .tabs label {
-    padding: 0.5rem 0.65rem;
+    padding: 0.5rem 0.25rem;
     font-size: 0.875rem;
+    text-align: center;
+  }
+  .tabs > div {
+    grid-column: 1 / -1;
   }
 }
 .tabs input:checked + label {

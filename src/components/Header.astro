@@ -17,61 +17,266 @@ const nav = {
 };
 ---
 
-<header class="sticky top-0 z-20 backdrop-blur shadow-sm">
+<header class="site-header sticky top-0 z-20">
   <nav
     aria-label={es ? "Navegación principal" : "Main navigation"}
-    class="wrap flex items-center gap-1 sm:gap-4 h-[70px]"
+    class="wrap header-nav"
   >
-    <a
-      href="#home"
-      class="brand flex items-center gap-2 font-bold text-lg sm:text-3xl whitespace-nowrap"
-    >
-      <Icon name="gamepad" class="text-blue-600" /> {cv.name}
+    <a href="#home" class="brand">
+      <span class="brand-mark"><Icon name="gamepad" /></span>
+      <span>{cv.name}</span>
     </a>
     <button
       id="menu"
       aria-expanded="false"
       aria-controls="links"
-      class="nav-control inline-flex lg:hidden ml-auto"
+      class="nav-control menu-toggle"
       aria-label={es ? "Menú" : "Menu"}
     >
-      <Icon name="bars" />
+      <Icon name="bars" class="menu-open-icon" />
+      <Icon name="close" class="menu-close-icon" />
     </button>
-    <div id="links" class="hidden lg:flex gap-4 mx-auto">
+    <div id="links" class="section-links">
       {Object.entries(nav).map(([id, name]) => (
-        <a href={"#" + id}>{name[l]}</a>
+        <a href={"#" + id} aria-current={id === "home" ? "location" : undefined}>
+          {name[l]}
+        </a>
       ))}
     </div>
-    <a
-      class="nav-control inline-flex language-toggle"
-      href={es ? "/" : "/es/"}
-      hreflang={es ? "en" : "es"}
-      aria-label={es ? "EN - Cambiar a inglés" : "ES - Switch to Spanish"}
-    >
-      <Icon name="globe" /> {es ? "EN" : "ES"}
-    </a>
-    <button
-      id="theme"
-      class="nav-control inline-flex"
-      aria-label={t.nav_DarkMode[l]}
-      aria-pressed="false"
-    >
-      <Icon name="theme" />
-    </button>
+    <div class="header-actions">
+      <a
+        class="nav-control language-toggle"
+        href={es ? "/" : "/es/"}
+        hreflang={es ? "en" : "es"}
+        aria-label={es ? "EN - Cambiar a inglés" : "ES - Switch to Spanish"}
+      >
+        <Icon name="globe" /> {es ? "EN" : "ES"}
+      </a>
+      <button
+        id="theme"
+        class="nav-control theme-toggle"
+        aria-label={t.nav_DarkMode[l]}
+        aria-pressed="false"
+      >
+        <Icon name="moon" class="theme-moon" />
+        <Icon name="sun" class="theme-sun" />
+      </button>
+    </div>
   </nav>
 </header>
+
+<style>
+  .site-header {
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+  }
+
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 69px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+    color: var(--fg);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+  }
+
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+    font-size: 1.15rem;
+  }
+
+  .brand:hover {
+    color: var(--accent);
+  }
+
+  .section-links {
+    display: flex;
+    align-self: stretch;
+    justify-content: center;
+    gap: clamp(0.15rem, 0.8vw, 0.75rem);
+    margin-inline: auto;
+    color: var(--muted);
+  }
+
+  .section-links a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-inline: 0.65rem;
+    font-size: 0.925rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .section-links a[aria-current="location"] {
+    color: var(--accent);
+  }
+
+  .section-links a[aria-current="location"]::after {
+    position: absolute;
+    bottom: 0;
+    inset-inline: 0.65rem;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: currentColor;
+    content: "";
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding-left: 0.75rem;
+    border-left: 1px solid var(--border);
+  }
+
+  .nav-control {
+    display: inline-flex;
+    color: var(--muted);
+    border-radius: 8px;
+    min-width: 44px;
+  }
+
+  .nav-control:is(:hover, :focus-visible),
+  .menu-toggle[aria-expanded="true"] {
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 9%, var(--bg));
+  }
+
+  .language-toggle {
+    padding-inline: 0.65rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .menu-toggle,
+  .menu-toggle[aria-expanded="false"] :global(.menu-close-icon),
+  .menu-toggle[aria-expanded="true"] :global(.menu-open-icon),
+  .theme-toggle[aria-pressed="false"] :global(.theme-sun),
+  .theme-toggle[aria-pressed="true"] :global(.theme-moon) {
+    display: none;
+  }
+
+  @media (width < 64rem) {
+    .header-nav {
+      gap: 0.5rem;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      margin-left: auto;
+    }
+
+    .section-links {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      inset-inline: 4%;
+      max-height: calc(100dvh - 86px);
+      overflow-y: auto;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 0.2rem;
+      padding: 0.5rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 12px 24px #0002;
+    }
+
+    .menu-toggle[aria-expanded="true"] + .section-links {
+      display: flex;
+    }
+
+    .section-links a {
+      min-height: 44px;
+      padding: 0.6rem 0.85rem;
+      border-radius: 6px;
+    }
+
+    .section-links a[aria-current="location"] {
+      background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+    }
+
+    .section-links a[aria-current="location"]::after {
+      inset-inline: 0 auto;
+      top: 0.6rem;
+      bottom: 0.6rem;
+      width: 3px;
+      height: auto;
+      border-radius: 2px;
+    }
+  }
+
+  @media (width < 30rem) {
+    .header-nav {
+      gap: 0;
+    }
+
+    .brand {
+      font-size: 0.95rem;
+      gap: 0.4rem;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      font-size: 0.95rem;
+      border-radius: 8px;
+    }
+
+    .header-actions {
+      gap: 0;
+      padding-left: 0;
+    }
+
+    .language-toggle {
+      padding-inline: 0;
+    }
+
+    .language-toggle :global(.ui-icon) {
+      display: none;
+    }
+  }
+</style>
 
 <script>
   const menu = document.getElementById("menu")!;
   const links = document.getElementById("links")!;
   function toggle(open: boolean) {
-    links.classList.toggle("hidden", !open);
     menu.setAttribute("aria-expanded", String(open));
   }
-  menu.onclick = () => toggle(links.classList.contains("hidden"));
+  menu.onclick = () => toggle(menu.getAttribute("aria-expanded") !== "true");
   links.onclick = (event) => {
     if ((event.target as Element).closest("a")) toggle(false);
   };
+  document.addEventListener("click", (event) => {
+    if (
+      event.target instanceof Node &&
+      !menu.contains(event.target) &&
+      !links.contains(event.target)
+    ) {
+      toggle(false);
+    }
+  });
+  matchMedia("(min-width: 64rem)").addEventListener("change", () => toggle(false));
   document.addEventListener("keydown", (event) => {
     if (
       event.key === "Escape" &&
@@ -87,6 +292,7 @@ const nav = {
   const sections = [
     ...document.querySelectorAll<HTMLElement>("main > section[id]"),
   ];
+  const sectionLinks = [...links.querySelectorAll<HTMLAnchorElement>("a")];
   const scrollKey = "language-scroll";
 
   function currentSection() {
@@ -106,8 +312,17 @@ const nav = {
     );
   }
 
-  function syncLanguageLink() {
+  function syncNavigation() {
     const section = currentSection();
+    for (const link of sectionLinks) {
+      if (link.hash === "#" + section.id) {
+        if (!link.hasAttribute("aria-current")) {
+          link.setAttribute("aria-current", "location");
+        }
+      } else if (link.hasAttribute("aria-current")) {
+        link.removeAttribute("aria-current");
+      }
+    }
     const target = new URL(languagePath, location.origin);
     target.search = location.search;
     target.searchParams.delete("lang");
@@ -118,13 +333,13 @@ const nav = {
     if (languageToggle.href !== target.href) languageToggle.href = target.href;
     return section;
   }
-  syncLanguageLink();
-  window.addEventListener("hashchange", syncLanguageLink);
-  window.addEventListener("scroll", syncLanguageLink, { passive: true });
-  languageToggle.addEventListener("pointerenter", syncLanguageLink);
-  languageToggle.addEventListener("focus", syncLanguageLink);
+  syncNavigation();
+  window.addEventListener("hashchange", syncNavigation);
+  window.addEventListener("scroll", syncNavigation, { passive: true });
+  languageToggle.addEventListener("pointerenter", syncNavigation);
+  languageToggle.addEventListener("focus", syncNavigation);
   languageToggle.addEventListener("click", (event) => {
-    const section = syncLanguageLink();
+    const section = syncNavigation();
     if (
       event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey
     ) return;
@@ -148,7 +363,7 @@ const nav = {
     } catch {}
   });
 
-  window.addEventListener("pageshow", syncLanguageLink);
+  window.addEventListener("pageshow", syncNavigation);
 
   const theme = document.getElementById("theme")!;
   theme.setAttribute(

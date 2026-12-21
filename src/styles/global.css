@@ -79,9 +79,6 @@ a:hover {
 .skip-link:focus {
   transform: none;
 }
-#links {
-  color: var(--muted);
-}
 .btn {
   background: #1b6ec2;
   color: white;
@@ -261,25 +258,6 @@ a:hover {
   .is-floating .skill {
     width: 84px;
     height: 84px;
-  }
-}
-@media (width<64rem) {
-  #links {
-    position: absolute;
-    top: 70px;
-    left: 0;
-    width: 100%;
-    background: var(--bg);
-  }
-  #links a {
-    display: block;
-    padding: 0.6rem 4%;
-  }
-}
-@media (width<400px) {
-  .brand .ui-icon,
-  .language-toggle .ui-icon {
-    display: none !important;
   }
 }
 @media (width>=80rem) {

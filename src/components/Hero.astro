@@ -37,14 +37,24 @@ const { lang: l } = Astro.props;
         </a>
       </div>
     </div>
-    <img
-      id="portrait"
-      class="rounded-full object-cover shrink-0 size-[min(65vw,350px)] md:max-w-[36vw] md:max-h-[36vw] shadow-lg cursor-pointer"
-      src="/img/profile.jpg"
-      alt={cv.name}
-      width="350"
-      height="350"
-    />
+    <button
+      id="portrait-trigger"
+      type="button"
+      class="shrink-0 rounded-full disabled:cursor-default"
+      aria-label={l === "es"
+        ? `Reducir la foto de ${cv.name}`
+        : `Shrink ${cv.name}'s photo`}
+    >
+      <img
+        id="portrait"
+        class="rounded-full object-cover size-[min(65vw,350px)] md:max-w-[36vw] md:max-h-[36vw] shadow-lg"
+        src="/img/profile.jpg"
+        alt={cv.name}
+        draggable="false"
+        width="350"
+        height="350"
+      />
+    </button>
   </div>
 </section>
 
